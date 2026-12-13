@@ -1,12 +1,22 @@
+import os
 from datetime import date
 
 from fastapi import FastAPI, Response
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from excel import crear_excel
 from turnos import generar_horario, turnos_incompletos
 
 app = FastAPI(title="Programador de turnos")
+
+# Permite que la interfaz en Next.js llame a la API
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=os.getenv("ORIGENES", "http://localhost:3000").split(","),
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 
 
 class Ausencia(BaseModel):
